@@ -1,0 +1,27 @@
+name: pages-check
+# Static pages Intuit requires (privacy, EULA, OAuth callback): fail if a page loses its title or a local link breaks.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required pages exist, have a title, and local links resolve
+        run: |
+          set -euo pipefail
+          for f in index.html privacy.html eula.html callback.html; do
+            test -s "$f" || { echo "::error::$f missing or empty"; exit 1; }
+            grep -qi '<title>' "$f" || { echo "::error::$f has no <title>"; exit 1; }
+          done
+          bad=0
+          for f in *.html; do
+            for link in $(grep -oE 'href="[^"#:]+"' "$f" | sed -E 's/href="([^"]+)"/\1/'); do
+              test -e "${link%%\?*}" || { echo "::error::$f links to missing $link"; bad=1; }
+            done
+          done
+          exit $bad
