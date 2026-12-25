@@ -1,0 +1,61 @@
+{
+ "_about": "Text each file:line pointer showed when last checked by a person. Written by doc_pointers.py record/fix.",
+ ".github/workflows/pages-check.yml:11": [
+  "runs-on: ubuntu-latest"
+ ],
+ ".github/workflows/pages-check.yml:17-26": [
+  "for f in index.html privacy.html eula.html callback.html; do",
+  "test -s \"$f\" || { echo \"::error::$f missing or empty\"; exit 1; }",
+  "grep -qi '<title>' \"$f\" || { echo \"::error::$f has no <title>\"; exit 1; }",
+  "done",
+  "bad=0",
+  "for f in *.html; do",
+  "for link in $(grep -oE 'href=\"[^\"#:]+\"' \"$f\" | sed -E 's/href=\"([^\"]+)\"/\\1/'); do",
+  "test -e \"${link%%\\?*}\" || { echo \"::error::$f links to missing $link\"; bad=1; }",
+  "done",
+  "done"
+ ],
+ ".github/workflows/pages-check.yml:2": [
+  "# Static pages Intuit requires (privacy, EULA, OAuth callback): fail if a page loses its title or a local link breaks."
+ ],
+ ".github/workflows/pages-check.yml:8": [
+  "contents: read"
+ ],
+ "callback.html:12-16": [
+  "<script>",
+  "// OAuth redirect target. The authorization code is handed straight to the",
+  "// one-time listener on this same computer (localhost) and never stored here.",
+  "location.replace('http://localhost:8000/callback' + location.search);",
+  "</script>"
+ ],
+ "callback.html:15": [
+  "location.replace('http://localhost:8000/callback' + location.search);"
+ ],
+ "callback.html:6": [
+  "<meta name=\"referrer\" content=\"no-referrer\">"
+ ],
+ "eula.html:29": [
+  "<p>The Application accesses QuickBooks Online data in read-only mode. The"
+ ],
+ "eula.html:51": [
+  "<a href=\"mailto:jason@jasonnickel.com\">jason@jasonnickel.com</a>.</p>"
+ ],
+ "index.html:18": [
+  "company in <strong>read-only</strong> mode to support the owner's own"
+ ],
+ "index.html:25": [
+  "<p class=\"muted\">Contact: jason@jasonnickel.com</p>"
+ ],
+ "privacy.html:28": [
+  "strictly <strong>read-only</strong>; the Application does not create, modify,"
+ ],
+ "privacy.html:38": [
+  "<p>The Application does not sell, rent, trade, or otherwise disclose accessed"
+ ],
+ "privacy.html:44": [
+  "access and refresh tokens are stored in the operator's private secrets"
+ ],
+ "privacy.html:56": [
+  "<a href=\"mailto:jason@jasonnickel.com\">jason@jasonnickel.com</a>.</p>"
+ ]
+}
