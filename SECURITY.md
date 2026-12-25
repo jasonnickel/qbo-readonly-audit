@@ -38,7 +38,7 @@ Jason's general answers are in his shared review baseline (`~/.claude/references
 - Anything that lets another party see the code: an outside script, style, font, image or analytics on `callback.html`, the code shown, logged or saved, or the no-referrer line removed.
 - A key, token, client secret, company number or accounting record in any file, commit message or workflow log.
 - A change to what the privacy policy, license or home page promises that Jason did not ask for.
-- A workflow given another secret, write access, or a trigger that runs a stranger's code with either; or a step that prints, saves or sends any token, the automatic one included.
+- A workflow given another secret, write access, or a trigger that runs a stranger's code with either; or a new step that prints, saves or sends any token, the automatic one included.
 
 ## Open questions
 
