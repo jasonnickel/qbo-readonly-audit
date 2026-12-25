@@ -15,7 +15,6 @@ Jason's general answers are in his shared review baseline (`~/.claude/references
 - **His name and contact email are on the pages.** They are the published contact (`index.html:25`, `privacy.html:56`, `eula.html:51`).
 - **The last hop is plain `http`.** `callback.html:15` goes to `localhost`, the same computer, so the code does not cross a network on that hop.
 - **A stranger opens `callback.html`.** It sends their browser to their own computer, not to his.
-- **A stranger's pull request runs the page check.** It runs on GitHub's machine (`.github/workflows/pages-check.yml:11`), and the only credential is the automatic token GitHub gives each run, which here can only read this public repo (`:8`). No other secret is set (GitHub setting, checked 2026-12-24). This covers the check as it stands, not a change to it.
 
 ## What we guard
 
@@ -38,7 +37,7 @@ Jason's general answers are in his shared review baseline (`~/.claude/references
 - Anything that lets another party see the code: an outside script, style, font, image or analytics on `callback.html`, the code shown, logged or saved, or the no-referrer line removed.
 - A key, token, client secret, company number or accounting record in any file, commit message or workflow log.
 - A change to what the privacy policy, license or home page promises that Jason did not ask for.
-- A workflow given another secret, write access, or a trigger that runs a stranger's code with either; or a new step that prints, saves or sends any token, the automatic one included.
+- A workflow given a secret, write access, or a trigger that runs a stranger's code with either; or a new step that prints, saves or sends any token, the automatic ones GitHub gives each run included.
 
 ## Open questions
 
